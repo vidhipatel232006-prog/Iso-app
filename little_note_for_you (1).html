@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff0f5">
+<title>A little note for you 💗</title>
+<style>
+  :root{--pink:#f7a9c4;--deep:#b94e79;--ink:#70485a;--paper:#fffafd;--soft:#ffe8f0}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;font-family:Georgia,"Times New Roman",serif;color:var(--ink);
+    background:radial-gradient(circle at 15% 15%,#fff 0 8%,transparent 9%),linear-gradient(145deg,#fff5f8,#ffe4ee 55%,#fff8fb);
+    display:grid;place-items:center;padding:24px;overflow-x:hidden}
+  .hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+  .heart{position:absolute;color:#e98bad;opacity:.35;animation:float 10s linear infinite;font-size:20px}
+  @keyframes float{from{transform:translateY(105vh) rotate(0)}to{transform:translateY(-15vh) rotate(35deg)}}
+  main{width:min(100%,560px);position:relative}
+  .card{background:rgba(255,250,253,.94);border:1px solid #f8c9da;border-radius:28px;padding:clamp(25px,6vw,48px);
+    box-shadow:0 18px 55px #c96c9130;text-align:center}
+  .eyebrow{font:600 11px/1.4 Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#c16d8d}
+  h1{font-size:clamp(34px,8vw,52px);line-height:1.05;color:#b94e79;margin:16px 0}
+  .intro{font-size:18px;line-height:1.7;margin:0 auto 24px;max-width:420px}
+  .flower{font-size:36px;margin:10px}
+  button{border:0;border-radius:999px;padding:14px 22px;background:#d96f98;color:white;font:600 14px Arial,sans-serif;
+    cursor:pointer;box-shadow:0 7px 18px #d96f9840;transition:transform .2s,background .2s}
+  button:hover{transform:translateY(-2px);background:#c95c87}
+  button.secondary{background:#fff0f5;color:#a64d73;border:1px solid #f3c1d3;box-shadow:none}
+  .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+  .hidden{display:none}
+  .letter{text-align:left;background:#fff4f8;border:1px dashed #e9a7bf;border-radius:20px;padding:22px;margin-top:22px;font-size:17px;line-height:1.8}
+  .letter p{margin:0 0 14px}.letter p:last-child{margin:0}
+  .small{font:13px/1.6 Arial,sans-serif;color:#9b7182;margin-top:24px}
+  .response{min-height:26px;margin-top:18px;color:#ad5278;font-size:16px}
+  .footer{font:12px Arial,sans-serif;color:#b8879b;text-align:center;margin-top:18px}
+  @media(prefers-reduced-motion:reduce){.heart{animation:none}button{transition:none}}
+</style>
+</head>
+<body>
+<div class="hearts" aria-hidden="true" id="hearts"></div>
+<main>
+  <section class="card">
+    <div class="eyebrow">a little note, made with love</div>
+    <div class="flower">🌷💗🌷</div>
+    <h1>Hey, you.</h1>
+    <p class="intro">I have something I want to say — not to rush you, just because you matter to me.</p>
+    <button id="openBtn">Open my little note 💌</button>
+
+    <div id="letter" class="letter hidden">
+      <p>First of all, I'm genuinely sorry.</p>
+      <p>I know things feel a little off right now, and I don't want to dismiss how you feel. If my words or actions hurt you, I want to understand that and take responsibility for my part.</p>
+      <p>You mean a lot to me. I love you, and I care about us — not just when everything is easy, but also when we need to listen, understand each other and work things out.</p>
+      <p>I'm not expecting you to stop being upset instantly or forgive me just because I made this. Take the time you need. When you're ready, I'd really like us to talk properly and hear each other out.</p>
+      <p><strong>I'm sorry. I love you. 💗</strong></p>
+      <p>— someone who cares about you</p>
+    </div>
+
+    <div id="more" class="hidden">
+      <div class="actions">
+        <button class="secondary" id="memoryBtn">A tiny reminder ✨</button>
+        <button class="secondary" id="talkBtn">When you're ready 🤍</button>
+      </div>
+      <div class="response" id="response" aria-live="polite"></div>
+    </div>
+    <p class="small">No pressure to reply right away. I just wanted you to know. ♡</p>
+  </section>
+  <div class="footer">made with a little courage and a lot of care</div>
+</main>
+<script>
+  const hearts = document.getElementById('hearts');
+  for(let i=0;i<18;i++){
+    const s=document.createElement('span');s.className='heart';s.textContent=['♡','♥','✿'][i%3];
+    s.style.left=(Math.random()*100)+'%';s.style.animationDelay=(-Math.random()*12)+'s';
+    s.style.animationDuration=(8+Math.random()*8)+'s';s.style.fontSize=(14+Math.random()*18)+'px';hearts.appendChild(s);
+  }
+  document.getElementById('openBtn').addEventListener('click',()=>{
+    document.getElementById('letter').classList.remove('hidden');
+    document.getElementById('more').classList.remove('hidden');
+    document.getElementById('openBtn').classList.add('hidden');
+  });
+  document.getElementById('memoryBtn').addEventListener('click',()=>{
+    document.getElementById('response').textContent='Even when we disagree, the good moments and the care behind them still matter to me. 🌸';
+  });
+  document.getElementById('talkBtn').addEventListener('click',()=>{
+    document.getElementById('response').textContent='Whenever you feel ready, I’m here to listen calmly. No rush. 🤍';
+  });
+</script>
+</body>
+</html>
